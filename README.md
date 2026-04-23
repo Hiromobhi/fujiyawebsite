@@ -1,0 +1,2 @@
+# fujiyawebsite
+fujiya homepages
