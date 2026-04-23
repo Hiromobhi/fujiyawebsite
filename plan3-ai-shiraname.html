@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan 03 — 藍×白波｜日本料理 清流</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1a24;
+  --surface:#131f2c;
+  --card:#182633;
+  --border:#1e3040;
+  --border2:#2a4055;
+  --indigo:#1e3d5c;
+  --blue:#5a90b8;
+  --sky:#8ab8d8;
+  --white:#e8f0f8;
+  --gold:#c8a850;
+  --muted:#5a7888;
+  --faint:#263540;
+  --text:#d8e8f4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Serif JP',serif;font-weight:300;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;background:rgba(14,26,36,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);}
+.nav-logo{font-size:.9rem;letter-spacing:.5em;color:var(--sky);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.72rem;letter-spacing:.25em;transition:color .3s;}
+.nav-links a:hover{color:var(--sky);}
+.nav-btn{background:none;border:1px solid var(--blue);color:var(--blue);padding:.5rem 1.4rem;font-family:inherit;font-size:.72rem;letter-spacing:.2em;cursor:pointer;transition:all .3s;}
+.nav-btn:hover{background:var(--blue);color:#fff;}
+
+.hero{height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse 100% 60% at 50% 80%,rgba(90,144,184,.08),transparent),
+  radial-gradient(ellipse 60% 40% at 20% 20%,rgba(30,93,140,.12),transparent),
+  linear-gradient(180deg,#080e14,#0e1a24,#0a1520);}
+/* wave lines */
+.wave{position:absolute;width:100%;bottom:0;opacity:.08;}
+.hero-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.8rem;letter-spacing:.55em;color:var(--gold);margin-bottom:2rem;text-transform:uppercase;}
+.hero-ja{font-size:4.8rem;letter-spacing:.55em;font-weight:200;color:var(--white);line-height:1;margin-bottom:1rem;text-shadow:0 0 80px rgba(90,144,184,.25);}
+.hero-sub{font-size:.85rem;letter-spacing:.4em;color:var(--muted);margin-bottom:2.5rem;}
+.hero-rule{width:60px;height:1px;background:linear-gradient(to right,transparent,var(--blue),transparent);margin:0 auto 2.5rem;}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:rgba(138,184,216,.6);margin-bottom:4rem;}
+.hero-ctas{display:flex;gap:1.2rem;justify-content:center;}
+.cta1{background:var(--blue);color:#fff;border:none;padding:.9rem 2.4rem;font-family:inherit;font-size:.78rem;letter-spacing:.2em;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;}
+.cta1:hover{background:var(--sky);transform:translateY(-2px);}
+.cta2{background:none;color:var(--muted);border:1px solid var(--border2);padding:.9rem 2.4rem;font-family:inherit;font-size:.78rem;letter-spacing:.2em;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;}
+.cta2:hover{border-color:var(--muted);color:var(--text);}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;}
+.hero-scroll span{font-size:.6rem;letter-spacing:.3em;color:var(--faint);}
+.sc3{width:1px;height:44px;background:linear-gradient(to bottom,var(--blue),transparent);animation:s3 2.2s ease-in-out infinite;}
+@keyframes s3{0%,100%{opacity:.3}50%{opacity:1}}
+
+.announce{background:var(--surface);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);padding:.85rem 4rem;display:flex;align-items:center;gap:1.2rem;}
+.ann-badge3{background:var(--indigo);color:var(--sky);font-size:.62rem;padding:.18rem .6rem;letter-spacing:.1em;}
+.announce p{font-size:.76rem;color:var(--muted);letter-spacing:.06em;}
+
+section{padding:8rem 6rem;}
+.sec-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.78rem;letter-spacing:.5em;color:var(--gold);text-transform:uppercase;margin-bottom:.6rem;}
+.sec-title{font-size:2rem;letter-spacing:.35em;font-weight:300;color:var(--white);margin-bottom:1rem;}
+.sec-rule{width:40px;height:1px;background:var(--blue);margin-bottom:2.5rem;}
+
+.concept{background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center;}
+.art3{position:relative;height:500px;}
+.art3-frame{position:absolute;inset:0;border:1px solid var(--border2);overflow:hidden;background:radial-gradient(ellipse at 40% 50%,rgba(90,144,184,.1),transparent),var(--surface);}
+.art3-kanji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9rem;color:rgba(90,144,184,.07);writing-mode:vertical-rl;font-weight:200;}
+.art3-wave{position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(to top,rgba(90,144,184,.08),transparent);}
+.concept-body3 p{color:var(--muted);line-height:2.4;font-size:.88rem;margin-bottom:1.3rem;}
+.pull3{margin-top:2.5rem;padding-left:1.5rem;border-left:1px solid var(--blue);}
+.pull3 p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:rgba(138,184,216,.7);line-height:2;}
+
+.courses{background:var(--surface);}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3.5rem;}
+.cc3{background:var(--card);padding:3rem 2.2rem;position:relative;overflow:hidden;transition:all .4s;}
+.cc3::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--blue),transparent);transform:scaleX(0);transition:transform .4s;}
+.cc3:hover::before{transform:scaleX(1);}
+.cc3:hover{background:#1e3040;}
+.cs3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.72rem;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;margin-bottom:.6rem;}
+.cn3{font-size:1.25rem;letter-spacing:.3em;margin-bottom:.4rem;}
+.cp3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--sky);margin-bottom:1.4rem;}
+.cp3 small{font-family:'Noto Serif JP',serif;font-size:.68rem;color:var(--muted);}
+.cr3{width:24px;height:1px;background:var(--border2);margin-bottom:1.4rem;}
+.ci3{display:flex;flex-direction:column;gap:.45rem;}
+.ci3 div{font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:.6rem;}
+.ci3 div::before{content:'';width:3px;height:3px;background:var(--blue);border-radius:50%;flex-shrink:0;}
+
+.space3{background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:6rem;}
+.rooms3{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 180px;gap:1px;background:var(--border);}
+.room3{background:var(--card);position:relative;display:flex;align-items:flex-end;padding:1.4rem;overflow:hidden;}
+.room3.w{grid-column:1/3;height:240px;}
+.ri3{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:.06;}
+.rl3{position:relative;z-index:1;}
+.rn3{font-size:.82rem;letter-spacing:.2em;color:var(--text);margin-bottom:.2rem;}
+.rc3{font-family:'Cormorant Garamond',serif;font-size:.72rem;color:var(--sky);letter-spacing:.15em;}
+.room3::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,30,.65),transparent 50%);}
+.rl3{z-index:2;}
+.sp-desc p{color:var(--muted);line-height:2.4;font-size:.88rem;margin-bottom:1.2rem;}
+.sp-feats{margin-top:2rem;display:flex;flex-direction:column;gap:.6rem;}
+.sf{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:.7rem;letter-spacing:.08em;}
+.sf::before{content:'';width:16px;height:1px;background:var(--blue);flex-shrink:0;}
+
+.info3{background:var(--surface);display:grid;grid-template-columns:1fr 1fr;gap:6rem;}
+.it3{width:100%;border-collapse:collapse;}
+.it3 tr{border-bottom:1px solid var(--border);}
+.it3 td{padding:1.1rem 0;font-size:.82rem;vertical-align:top;}
+.it3 td:first-child{color:var(--sky);font-size:.7rem;letter-spacing:.2em;width:7rem;}
+.it3 td:last-child{color:var(--muted);line-height:1.9;}
+.map3{background:var(--card);border:1px solid var(--border2);min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;}
+.map3::before{content:'🗺';font-size:2.5rem;opacity:.2;}
+.map3 p{font-size:.72rem;color:var(--muted);letter-spacing:.2em;}
+
+.res3{background:var(--bg);text-align:center;}
+.rg3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin:4rem 0;}
+.rc3c{background:var(--card);padding:3rem 2rem;transition:all .3s;position:relative;overflow:hidden;}
+.rc3c::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--blue);transform:scaleX(0);transition:transform .3s;}
+.rc3c:hover::after{transform:scaleX(1);}
+.rc3c:hover{background:var(--surface);}
+.ri3i{font-size:1.8rem;margin-bottom:1rem;display:block;opacity:.6;}
+.rm3{font-size:.72rem;letter-spacing:.3em;color:var(--muted);margin-bottom:.4rem;}
+.rco3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--sky);margin-bottom:.7rem;}
+.rn3n{font-size:.72rem;color:var(--faint);line-height:1.9;}
+
+footer{background:#080e14;border-top:1px solid var(--border);padding:4rem 6rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4rem;}
+.fl3{font-size:.95rem;letter-spacing:.4em;color:var(--sky);margin-bottom:.8rem;}
+.fp3{font-size:.72rem;color:var(--faint);line-height:2;}
+.fnh3{font-size:.62rem;letter-spacing:.4em;color:var(--sky);margin-bottom:1rem;text-transform:uppercase;}
+.fnl{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.fnl a{color:var(--faint);text-decoration:none;font-size:.72rem;transition:color .3s;}
+.fnl a:hover{color:var(--muted);}
+.fc3{background:#050a10;border-top:1px solid #0e1a24;padding:1.2rem 6rem;display:flex;justify-content:space-between;}
+.fc3 p{font-size:.65rem;color:#182430;letter-spacing:.1em;}
+
+.plan-badge{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--card);border:1px solid var(--blue);padding:.5rem 1rem;font-size:.62rem;color:var(--sky);letter-spacing:.15em;z-index:200;pointer-events:none;}
+.fi{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s;}
+.fi.on{opacity:1;transform:none;}
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem;}
+  .nav-links,.nav-btn{display:none;}
+  section{padding:5rem 1.5rem;}
+  .concept,.space3,.info3{grid-template-columns:1fr;gap:3rem;}
+  .course-grid,.rg3{grid-template-columns:1fr;}
+  .hero-ja{font-size:3rem;}
+  footer{grid-template-columns:1fr;gap:2rem;padding:3rem 1.5rem;}
+  .fc3{padding:1.2rem 1.5rem;flex-direction:column;gap:.3rem;}
+}
+</style>
+</head>
+<body>
+<div class="plan-badge">Plan 03 — 藍 × 白波</div>
+
+<nav>
+  <div class="nav-logo">日本料理　清流</div>
+  <ul class="nav-links">
+    <li><a href="#concept">こころざし</a></li>
+    <li><a href="#courses">お品書き</a></li>
+    <li><a href="#space">お席</a></li>
+    <li><a href="#info">ご案内</a></li>
+    <li><a href="#reserve">ご予約</a></li>
+  </ul>
+  <button class="nav-btn">ご予約</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-label">Seiryu — Japanese Cuisine</p>
+  <h1 class="hero-ja">清　流</h1>
+  <p class="hero-sub">山の清気と、旬の実りを。</p>
+  <div class="hero-rule"></div>
+  <p class="hero-tagline">Pure flavors from the mountains and rivers of this land.</p>
+  <div class="hero-ctas">
+    <a href="#courses" class="cta1">お品書きを見る</a>
+    <a href="#reserve" class="cta2">ご予約はこちら</a>
+  </div>
+  <div class="hero-scroll"><span>SCROLL</span><div class="sc3"></div></div>
+</div>
+
+<div class="announce">
+  <span class="ann-badge3">お知らせ</span>
+  <p>鮎の季節（6〜9月）限定コースのご予約受付中。地元の清流で獲れた天然鮎を丁寧にご提供いたします。</p>
+</div>
+
+<section class="concept" id="concept">
+  <div class="art3 fi">
+    <div class="art3-frame">
+      <div class="art3-kanji">清流</div>
+      <div class="art3-wave"></div>
+    </div>
+  </div>
+  <div class="fi">
+    <p class="sec-label">Philosophy</p>
+    <h2 class="sec-title">こころざし</h2>
+    <div class="sec-rule"></div>
+    <div class="concept-body3">
+      <p>この地を流れる清流が育む鮎、山間の棚田で実るお米、霧の中で育つ山菜。自然の恵みを最小限の手仕事で仕立てることが、私どもの料理の本質です。</p>
+      <p>四季の移ろいを皿の上に映す。余計なものを加えず、食材が持つ清廉な美しさをそのまま届ける。それが清流の信念でございます。</p>
+      <div class="pull3">
+        <p>素材の声を聞き、自然の理に沿って調える。<br>それが山里の料理人の仕事です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="courses" id="courses">
+  <div class="fi">
+    <p class="sec-label">Kaiseki Course</p>
+    <h2 class="sec-title">お品書き</h2>
+    <div class="sec-rule"></div>
+    <p style="color:var(--muted);font-size:.85rem;line-height:2.2;max-width:540px;">地元の農家・漁師との直取引で仕入れた食材で構成した会席コースです。</p>
+  </div>
+  <div class="course-grid fi">
+    <div class="cc3">
+      <p class="cs3">Hana / 花</p>
+      <h3 class="cn3">花会席</h3>
+      <p class="cp3">¥5,500<small>（税込）</small></p>
+      <div class="cr3"></div>
+      <div class="ci3">
+        <div>前菜三種盛り</div><div>椀物（清汁）</div><div>旬魚のお造り</div><div>焼き物・煮物</div><div>ご飯・甘味</div>
+      </div>
+    </div>
+    <div class="cc3">
+      <p class="cs3">Tsuki / 月</p>
+      <h3 class="cn3">月会席</h3>
+      <p class="cp3">¥8,800<small>（税込）</small></p>
+      <div class="cr3"></div>
+      <div class="ci3">
+        <div>先付・前菜五種</div><div>お椀</div><div>お造り二種</div><div>焼き物・揚げ物</div><div>煮物・酢の物</div><div>ご飯・甘味</div>
+      </div>
+    </div>
+    <div class="cc3">
+      <p class="cs3">Yama / 山</p>
+      <h3 class="cn3">山会席</h3>
+      <p class="cp3">¥13,200<small>（税込）</small></p>
+      <div class="cr3"></div>
+      <div class="ci3">
+        <div>八寸・前菜七種</div><div>椀物・お造り三種</div><div>焼き物・炊き合わせ</div><div>揚げ物・酢の物</div><div>〆・甘味二種</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="space3" id="space">
+  <div class="fi">
+    <p class="sec-label">Atmosphere</p>
+    <h2 class="sec-title">お席・空間</h2>
+    <div class="sec-rule"></div>
+    <div class="sp-desc">
+      <p>清流を望む縁側と、静かなお座敷。山里の四季を感じながらお食事をお愉しみいただけます。</p>
+    </div>
+    <div class="sp-feats">
+      <div class="sf">川沿いの縁側席（季節限定）</div>
+      <div class="sf">個室「流れの間」（2〜8名）</div>
+      <div class="sf">大広間（〜30名）</div>
+      <div class="sf">無料駐車場20台</div>
+    </div>
+  </div>
+  <div class="rooms3 fi">
+    <div class="room3 w">
+      <div class="ri3">🌊</div>
+      <div class="rl3"><div class="rn3">縁側席・川望み</div><div class="rc3">夏季限定 / 清流を眺めながら</div></div>
+    </div>
+    <div class="room3">
+      <div class="ri3">🪭</div>
+      <div class="rl3"><div class="rn3">個室「流れの間」</div><div class="rc3">2〜8名 / 接待・記念日</div></div>
+    </div>
+    <div class="room3">
+      <div class="ri3">🍃</div>
+      <div class="rl3"><div class="rn3">大広間（お座敷）</div><div class="rc3">〜30名 / 宴会・法事</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="info3" id="info">
+  <div class="fi">
+    <p class="sec-label">Access</p>
+    <h2 class="sec-title">ご案内</h2>
+    <div class="sec-rule"></div>
+    <table class="it3">
+      <tr><td>所在地</td><td>〒000-0000<br>○○県○○市山野町2-34</td></tr>
+      <tr><td>電話</td><td>0123-45-6789</td></tr>
+      <tr><td>昼の部</td><td>11:30〜14:00</td></tr>
+      <tr><td>夜の部</td><td>17:30〜21:00</td></tr>
+      <tr><td>定休日</td><td>火曜日</td></tr>
+      <tr><td>駐車場</td><td>無料 / 20台</td></tr>
+    </table>
+  </div>
+  <div class="fi">
+    <div class="map3" style="height:100%;min-height:340px;"><p>Googleマップをここに埋め込み</p></div>
+  </div>
+</section>
+
+<section class="res3" id="reserve">
+  <div class="fi">
+    <p class="sec-label">Reservation</p>
+    <h2 class="sec-title">ご予約・お問い合わせ</h2>
+    <div class="sec-rule" style="margin:0 auto;"></div>
+  </div>
+  <div class="rg3 fi">
+    <div class="rc3c"><span class="ri3i">📞</span><p class="rm3">お電話</p><p class="rco3">0123-45-6789</p><p class="rn3n">10:00〜20:00（火曜除く）</p></div>
+    <div class="rc3c"><span class="ri3i">🌐</span><p class="rm3">WEBフォーム</p><p class="rco3">24時間受付</p><p class="rn3n">2営業日以内にご連絡</p></div>
+    <div class="rc3c"><span class="ri3i">💬</span><p class="rm3">LINE公式</p><p class="rco3">@seiryu</p><p class="rn3n">季節の食材情報も配信中</p></div>
+  </div>
+</section>
+
+<footer>
+  <div><p class="fl3">日本料理　清流</p><p class="fp3">〒000-0000<br>○○県○○市山野町2-34<br>TEL: 0123-45-6789</p></div>
+  <div><p class="fnh3">Menu</p><ul class="fnl"><li><a href="#concept">こころざし</a></li><li><a href="#courses">お品書き</a></li><li><a href="#space">お席</a></li><li><a href="#info">ご案内</a></li><li><a href="#reserve">ご予約</a></li></ul></div>
+  <div><p class="fnh3">SNS</p><ul class="fnl"><li><a href="#">Instagram</a></li><li><a href="#">LINE公式</a></li><li><a href="#">プライバシーポリシー</a></li></ul></div>
+</footer>
+<div class="fc3"><p>© 2025 日本料理 清流 All Rights Reserved.</p><p>Design Concept: Plan 03 — 藍 × 白波</p></div>
+
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fi').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

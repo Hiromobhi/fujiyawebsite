@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan 04 — 木肌×萌木｜里山料理 木の実</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1e1710;
+  --surface:#261e14;
+  --card:#2e2418;
+  --border:#3a2e20;
+  --border2:#4a3c28;
+  --wood:#5a4028;
+  --green:#6a9858;
+  --green2:#8ab878;
+  --leaf:#c4d8b0;
+  --amber:#c8a850;
+  --muted:#7a6848;
+  --faint:#3a2e1e;
+  --text:#d8c8a8;
+  --light:#e8d8b8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Serif JP',serif;font-weight:300;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;background:rgba(30,23,16,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);}
+.nav-logo{font-size:.9rem;letter-spacing:.5em;color:var(--green2);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.72rem;letter-spacing:.25em;transition:color .3s;}
+.nav-links a:hover{color:var(--green2);}
+.nav-btn{background:none;border:1px solid var(--green);color:var(--green2);padding:.5rem 1.4rem;font-family:inherit;font-size:.72rem;letter-spacing:.2em;cursor:pointer;transition:all .3s;}
+.nav-btn:hover{background:var(--green);color:#fff;}
+
+.hero{height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse 80% 50% at 50% 70%,rgba(106,152,88,.07),transparent),
+  radial-gradient(ellipse 50% 60% at 15% 30%,rgba(90,64,40,.15),transparent),
+  linear-gradient(160deg,#120f08,#1e1710,#191208);}
+/* wood grain lines */
+.grain{position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(95deg,transparent,transparent 4px,rgba(200,168,80,.5) 4px,rgba(200,168,80,.5) 5px);}
+
+.hero-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.8rem;letter-spacing:.55em;color:var(--amber);margin-bottom:2rem;text-transform:uppercase;}
+.hero-ja{font-size:4.8rem;letter-spacing:.55em;font-weight:200;color:var(--light);line-height:1;margin-bottom:1rem;text-shadow:0 2px 40px rgba(106,152,88,.2);}
+.hero-sub{font-size:.85rem;letter-spacing:.4em;color:var(--muted);margin-bottom:2.5rem;}
+.hero-rule{width:50px;height:2px;background:linear-gradient(to right,transparent,var(--green),transparent);margin:0 auto 2.5rem;}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:rgba(196,216,176,.55);margin-bottom:4rem;}
+.hero-ctas{display:flex;gap:1.2rem;justify-content:center;}
+.cta-w{background:var(--green);color:#fff;border:none;padding:.9rem 2.4rem;font-family:inherit;font-size:.78rem;letter-spacing:.2em;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;}
+.cta-w:hover{background:var(--green2);transform:translateY(-2px);}
+.cta-o{background:none;color:var(--muted);border:1px solid var(--border2);padding:.9rem 2.4rem;font-family:inherit;font-size:.78rem;letter-spacing:.2em;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;}
+.cta-o:hover{border-color:var(--muted);color:var(--text);}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;}
+.hero-scroll span{font-size:.6rem;letter-spacing:.3em;color:var(--faint);}
+.sc4{width:1px;height:44px;background:linear-gradient(to bottom,var(--green2),transparent);animation:s4 2.2s ease-in-out infinite;}
+@keyframes s4{0%,100%{opacity:.3}50%{opacity:1}}
+
+.announce{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.85rem 4rem;display:flex;align-items:center;gap:1.2rem;}
+.ann-badge4{background:var(--wood);color:var(--green2);font-size:.62rem;padding:.18rem .6rem;letter-spacing:.1em;}
+.announce p{font-size:.76rem;color:var(--muted);letter-spacing:.06em;}
+
+section{padding:8rem 6rem;}
+.sec-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.78rem;letter-spacing:.5em;color:var(--amber);text-transform:uppercase;margin-bottom:.6rem;}
+.sec-title{font-size:2rem;letter-spacing:.35em;font-weight:300;color:var(--light);margin-bottom:1rem;}
+.sec-rule{width:40px;height:2px;background:var(--green);margin-bottom:2.5rem;}
+
+.concept4{background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center;}
+.art4{position:relative;height:520px;}
+.art4-frame{position:absolute;inset:0;border:1px solid var(--border2);overflow:hidden;background:linear-gradient(145deg,var(--surface),var(--card));}
+.art4-kanji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9rem;color:rgba(106,152,88,.08);writing-mode:vertical-rl;font-weight:200;}
+.art4-leaf{position:absolute;bottom:1.5rem;right:1.5rem;font-size:3rem;opacity:.12;}
+.concept-body4 p{color:var(--muted);line-height:2.4;font-size:.88rem;margin-bottom:1.3rem;}
+.pull4{margin-top:2.5rem;padding-left:1.5rem;border-left:2px solid var(--green);}
+.pull4 p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:rgba(196,216,176,.65);line-height:2;}
+
+.courses4{background:var(--surface);}
+.cg4{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3.5rem;}
+.cc4{background:var(--card);padding:3rem 2.2rem;position:relative;border-bottom:2px solid transparent;transition:all .4s;}
+.cc4:hover{border-bottom-color:var(--green);background:#362c1e;}
+.cs4{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.72rem;letter-spacing:.45em;color:var(--amber);text-transform:uppercase;margin-bottom:.6rem;}
+.cn4{font-size:1.25rem;letter-spacing:.3em;margin-bottom:.4rem;color:var(--light);}
+.cpr4{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--green2);margin-bottom:1.4rem;}
+.cpr4 small{font-family:'Noto Serif JP',serif;font-size:.68rem;color:var(--muted);}
+.cr4{width:24px;height:1px;background:var(--border2);margin-bottom:1.4rem;}
+.ci4{display:flex;flex-direction:column;gap:.45rem;}
+.ci4 div{font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:.6rem;}
+.ci4 div::before{content:'🌿';font-size:.55rem;flex-shrink:0;}
+
+.space4{background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:6rem;}
+.rooms4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 180px;gap:1px;background:var(--border);}
+.room4{background:var(--card);position:relative;display:flex;align-items:flex-end;padding:1.4rem;overflow:hidden;transition:background .3s;}
+.room4.w{grid-column:1/3;height:240px;}
+.room4:hover{background:#362c1e;}
+.ri4{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:.06;}
+.rl4{position:relative;z-index:1;border-top:1px solid var(--border2);padding-top:.6rem;width:100%;}
+.rn4{font-size:.82rem;letter-spacing:.2em;color:var(--light);margin-bottom:.2rem;}
+.rc4{font-family:'Cormorant Garamond',serif;font-size:.72rem;color:var(--green2);letter-spacing:.15em;}
+.sp4-desc p{color:var(--muted);line-height:2.4;font-size:.88rem;margin-bottom:1.2rem;}
+.sp4-feats{margin-top:2rem;display:flex;flex-direction:column;gap:.5rem;}
+.sf4{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:.7rem;letter-spacing:.08em;padding:.5rem 0;border-bottom:1px solid var(--border);}
+.sf4::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;flex-shrink:0;}
+
+.info4{background:var(--surface);display:grid;grid-template-columns:1fr 1fr;gap:6rem;}
+.it4{width:100%;border-collapse:collapse;}
+.it4 tr{border-bottom:1px solid var(--border);}
+.it4 td{padding:1.1rem 0;font-size:.82rem;vertical-align:top;}
+.it4 td:first-child{color:var(--green2);font-size:.7rem;letter-spacing:.2em;width:7rem;}
+.it4 td:last-child{color:var(--muted);line-height:1.9;}
+.map4{background:var(--card);border:1px solid var(--border2);min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;}
+.map4::before{content:'🌲';font-size:2.5rem;opacity:.2;}
+.map4 p{font-size:.72rem;color:var(--muted);letter-spacing:.2em;}
+
+.res4{background:var(--bg);text-align:center;}
+.rg4{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin:4rem 0;}
+.rc4c{background:var(--card);padding:3rem 2rem;transition:all .3s;border-left:2px solid transparent;}
+.rc4c:hover{background:var(--surface);border-left-color:var(--green);}
+.ri4i{font-size:1.8rem;margin-bottom:1rem;display:block;opacity:.6;}
+.rm4{font-size:.72rem;letter-spacing:.3em;color:var(--muted);margin-bottom:.4rem;}
+.rco4{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--green2);margin-bottom:.7rem;}
+.rn4n{font-size:.72rem;color:var(--faint);line-height:1.9;}
+
+footer{background:#120e08;border-top:2px solid var(--green);padding:4rem 6rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4rem;}
+.fl4{font-size:.95rem;letter-spacing:.4em;color:var(--green2);margin-bottom:.8rem;}
+.fp4{font-size:.72rem;color:var(--faint);line-height:2;}
+.fnh4{font-size:.62rem;letter-spacing:.4em;color:var(--green2);margin-bottom:1rem;text-transform:uppercase;}
+.fnl4{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.fnl4 a{color:var(--faint);text-decoration:none;font-size:.72rem;transition:color .3s;}
+.fnl4 a:hover{color:var(--muted);}
+.fc4{background:#0d0a06;border-top:1px solid #1e1710;padding:1.2rem 6rem;display:flex;justify-content:space-between;}
+.fc4 p{font-size:.65rem;color:#2a2010;letter-spacing:.1em;}
+
+.plan-badge{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--card);border:1px solid var(--green);padding:.5rem 1rem;font-size:.62rem;color:var(--green2);letter-spacing:.15em;z-index:200;pointer-events:none;}
+.fi{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s;}
+.fi.on{opacity:1;transform:none;}
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem;}
+  .nav-links,.nav-btn{display:none;}
+  section{padding:5rem 1.5rem;}
+  .concept4,.space4,.info4{grid-template-columns:1fr;gap:3rem;}
+  .cg4,.rg4{grid-template-columns:1fr;}
+  .hero-ja{font-size:3rem;}
+  footer{grid-template-columns:1fr;gap:2rem;padding:3rem 1.5rem;}
+  .fc4{padding:1.2rem 1.5rem;flex-direction:column;gap:.3rem;}
+}
+</style>
+</head>
+<body>
+<div class="plan-badge">Plan 04 — 木肌 × 萌木</div>
+
+<nav>
+  <div class="nav-logo">里山料理　木の実</div>
+  <ul class="nav-links">
+    <li><a href="#concept">大切にしていること</a></li>
+    <li><a href="#courses">お品書き</a></li>
+    <li><a href="#space">お席</a></li>
+    <li><a href="#info">ご案内</a></li>
+    <li><a href="#reserve">ご予約</a></li>
+  </ul>
+  <button class="nav-btn">ご予約</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="grain"></div>
+  <p class="hero-label">Kinomi — Satoyama Cuisine</p>
+  <h1 class="hero-ja">木　の　実</h1>
+  <p class="hero-sub">里山の実りを、そのままお皿へ。</p>
+  <div class="hero-rule"></div>
+  <p class="hero-tagline">From our mountain village, straight to your table.</p>
+  <div class="hero-ctas">
+    <a href="#courses" class="cta-w">お品書きを見る</a>
+    <a href="#reserve" class="cta-o">ご予約はこちら</a>
+  </div>
+  <div class="hero-scroll"><span>SCROLL</span><div class="sc4"></div></div>
+</div>
+
+<div class="announce">
+  <span class="ann-badge4">旬のお知らせ</span>
+  <p>今週の食材：地元農家・田中さんの筍、清流で獲れた岩魚、山から届いた山桃。今日のお品書きはお電話にてお問い合わせください。</p>
+</div>
+
+<section class="concept4" id="concept">
+  <div class="art4 fi">
+    <div class="art4-frame">
+      <div class="art4-kanji">木の実</div>
+      <div class="art4-leaf">🍂</div>
+    </div>
+  </div>
+  <div class="fi">
+    <p class="sec-label">Our Belief</p>
+    <h2 class="sec-title">大切にしていること</h2>
+    <div class="sec-rule"></div>
+    <div class="concept-body4">
+      <p>農薬を使わない地元の野菜、隣の山で採れた山菜、顔の知れた漁師が釣ってきた川魚。「誰が、どこで育てたか」わかる食材だけを使います。</p>
+      <p>手をかけすぎず、火入れは最小限に。食材の持つ本来の美しさを損なわないことが、田舎料理の誠実さだと思っています。</p>
+      <div class="pull4">
+        <p>山が育て、土が生かし、人が調える。<br>それだけのシンプルな料理です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="courses4" id="courses">
+  <div class="fi">
+    <p class="sec-label">Seasonal Menu</p>
+    <h2 class="sec-title">お品書き</h2>
+    <div class="sec-rule"></div>
+    <p style="color:var(--muted);font-size:.84rem;line-height:2.2;max-width:540px;">すべて地産地消。当日の仕入れによりメニューは変わります。アレルギーはお気軽にご相談ください。</p>
+  </div>
+  <div class="cg4 fi">
+    <div class="cc4">
+      <p class="cs4">Hana / 花</p>
+      <h3 class="cn4">花会席</h3>
+      <p class="cpr4">¥5,500<small>（税込）</small></p>
+      <div class="cr4"></div>
+      <div class="ci4">
+        <div>地野菜の前菜三種</div><div>山のお椀</div><div>川魚のお造り</div><div>焼き物・炊き合わせ</div><div>雑穀ご飯・甘味</div>
+      </div>
+    </div>
+    <div class="cc4">
+      <p class="cs4">Tsuki / 月</p>
+      <h3 class="cn4">月会席</h3>
+      <p class="cpr4">¥8,800<small>（税込）</small></p>
+      <div class="cr4"></div>
+      <div class="ci4">
+        <div>先付・野菜前菜五種</div><div>山菜のお椀</div><div>お造り二種</div><div>炭火焼き・揚げ物</div><div>煮物・酢の物</div><div>ご飯・甘味</div>
+      </div>
+    </div>
+    <div class="cc4">
+      <p class="cs4">Yama / 山</p>
+      <h3 class="cn4">山会席</h3>
+      <p class="cpr4">¥13,200<small>（税込）</small></p>
+      <div class="cr4"></div>
+      <div class="ci4">
+        <div>八寸・山の恵み七種</div><div>椀物・お造り三種</div><div>炭火焼き・炊き合わせ</div><div>揚げ物・酢の物</div><div>〆・甘味二種</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="space4" id="space">
+  <div class="fi">
+    <p class="sec-label">Atmosphere</p>
+    <h2 class="sec-title">お席・空間</h2>
+    <div class="sec-rule"></div>
+    <div class="sp4-desc">
+      <p>古民家を改修した木造の建物。太い梁と囲炉裏の香りが残る、昔ながらの空間でゆっくりお食事をどうぞ。</p>
+      <p>庭を望む縁側席は特に好評です。</p>
+    </div>
+    <div class="sp4-feats">
+      <div class="sf4">古民家の囲炉裏の間（2〜8名）</div>
+      <div class="sf4">庭望みの縁側席（春・秋）</div>
+      <div class="sf4">大広間（〜25名）</div>
+      <div class="sf4">薪割り・田植え体験も別途承り</div>
+    </div>
+  </div>
+  <div class="rooms4 fi">
+    <div class="room4 w">
+      <div class="ri4">🪵</div>
+      <div class="rl4"><div class="rn4">囲炉裏の間（古民家）</div><div class="rc4">2〜8名 / 記念日・特別な宴</div></div>
+    </div>
+    <div class="room4">
+      <div class="ri4">🌿</div>
+      <div class="rl4"><div class="rn4">縁側・庭望み席</div><div class="rc4">〜6名 / 春・秋限定</div></div>
+    </div>
+    <div class="room4">
+      <div class="ri4">🌾</div>
+      <div class="rl4"><div class="rn4">大広間</div><div class="rc4">〜25名 / 宴会・法事</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="info4" id="info">
+  <div class="fi">
+    <p class="sec-label">Access</p>
+    <h2 class="sec-title">ご案内</h2>
+    <div class="sec-rule"></div>
+    <table class="it4">
+      <tr><td>所在地</td><td>〒000-0000<br>○○県○○市山野町2-34</td></tr>
+      <tr><td>電話</td><td>0123-45-6789</td></tr>
+      <tr><td>昼の部</td><td>11:30〜14:00</td></tr>
+      <tr><td>夜の部</td><td>17:30〜21:00</td></tr>
+      <tr><td>定休日</td><td>火曜日・水曜日</td></tr>
+      <tr><td>駐車場</td><td>無料 / 15台</td></tr>
+    </table>
+  </div>
+  <div class="fi">
+    <div class="map4" style="height:100%;min-height:340px;"><p>Googleマップをここに埋め込み</p></div>
+  </div>
+</section>
+
+<section class="res4" id="reserve">
+  <div class="fi">
+    <p class="sec-label">Reservation</p>
+    <h2 class="sec-title">ご予約・お問い合わせ</h2>
+    <div class="sec-rule" style="margin:0 auto;"></div>
+    <p style="color:var(--muted);font-size:.82rem;letter-spacing:.1em;">当日の食材はお電話でもお問い合わせいただけます</p>
+  </div>
+  <div class="rg4 fi">
+    <div class="rc4c"><span class="ri4i">📞</span><p class="rm4">お電話</p><p class="rco4">0123-45-6789</p><p class="rn4n">10:00〜20:00（火水除く）<br>今日の食材もお気軽に</p></div>
+    <div class="rc4c"><span class="ri4i">🌐</span><p class="rm4">WEBフォーム</p><p class="rco4">24時間受付</p><p class="rn4n">ご要望をお聞かせください</p></div>
+    <div class="rc4c"><span class="ri4i">💬</span><p class="rm4">LINE公式</p><p class="rco4">@kinomi</p><p class="rn4n">旬の食材情報も配信中</p></div>
+  </div>
+</section>
+
+<footer>
+  <div><p class="fl4">里山料理　木の実</p><p class="fp4">〒000-0000<br>○○県○○市山野町2-34<br>TEL: 0123-45-6789</p></div>
+  <div><p class="fnh4">Menu</p><ul class="fnl4"><li><a href="#concept">大切にしていること</a></li><li><a href="#courses">お品書き</a></li><li><a href="#space">お席</a></li><li><a href="#info">ご案内</a></li><li><a href="#reserve">ご予約</a></li></ul></div>
+  <div><p class="fnh4">SNS</p><ul class="fnl4"><li><a href="#">Instagram</a></li><li><a href="#">LINE公式</a></li><li><a href="#">プライバシーポリシー</a></li></ul></div>
+</footer>
+<div class="fc4"><p>© 2025 里山料理 木の実 All Rights Reserved.</p><p>Design Concept: Plan 04 — 木肌 × 萌木</p></div>
+
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fi').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

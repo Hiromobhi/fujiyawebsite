@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan 05 — 灰桜×朱｜和食 花結び</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#161214;
+  --surface:#1e181c;
+  --card:#261e22;
+  --border:#342830;
+  --border2:#44343c;
+  --shu:#c07868;
+  --shu2:#d89080;
+  --sakura:#e8c8c0;
+  --pale:#f5e8e4;
+  --gold:#c8a850;
+  --muted:#7a6068;
+  --faint:#342028;
+  --text:#e0ccc8;
+  --dark-red:#6a3030;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Serif JP',serif;font-weight:300;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;background:rgba(22,18,20,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);}
+.nav-logo{font-size:.9rem;letter-spacing:.5em;color:var(--shu2);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.72rem;letter-spacing:.25em;transition:color .3s;}
+.nav-links a:hover{color:var(--shu2);}
+.nav-btn{background:none;border:1px solid var(--shu);color:var(--shu2);padding:.5rem 1.4rem;font-family:inherit;font-size:.72rem;letter-spacing:.2em;cursor:pointer;transition:all .3s;}
+.nav-btn:hover{background:var(--shu);color:#fff;}
+
+.hero{height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse 70% 50% at 50% 40%,rgba(192,120,104,.07),transparent),
+  radial-gradient(ellipse 40% 60% at 80% 20%,rgba(192,120,104,.05),transparent),
+  linear-gradient(160deg,#0e0c0e,#161214,#120e10);}
+/* sakura petals */
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.petal{position:absolute;font-size:1rem;opacity:.12;animation:fall linear infinite;}
+@keyframes fall{from{transform:translateY(-5vh) rotate(0deg);}to{transform:translateY(110vh) rotate(360deg);}}
+
+.hero-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.8rem;letter-spacing:.55em;color:var(--gold);margin-bottom:2rem;text-transform:uppercase;}
+.hero-ja{font-size:4.8rem;letter-spacing:.6em;font-weight:200;color:var(--sakura);line-height:1;margin-bottom:1rem;text-shadow:0 0 60px rgba(192,120,104,.2);}
+.hero-sub{font-size:.85rem;letter-spacing:.4em;color:var(--muted);margin-bottom:2.5rem;}
+.hero-rule{width:60px;height:1px;background:linear-gradient(to right,transparent,var(--shu),transparent);margin:0 auto 2.5rem;}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:rgba(232,200,192,.55);margin-bottom:4rem;}
+.hero-ctas{display:flex;gap:1.2rem;justify-content:center;}
+.cta5{background:var(--shu);color:#fff;border:none;padding:.9rem 2.4rem;font-family:inherit;font-size:.78rem;letter-spacing:.2em;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;}
+.cta5:hover{background:var(--shu2);transform:translateY(-2px);}
+.cta5g{background:none;color:var(--muted);border:1px solid var(--border2);padding:.9rem 2.4rem;font-family:inherit;font-size:.78rem;letter-spacing:.2em;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;}
+.cta5g:hover{border-color:var(--shu);color:var(--text);}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;}
+.hero-scroll span{font-size:.6rem;letter-spacing:.3em;color:var(--faint);}
+.sc5{width:1px;height:44px;background:linear-gradient(to bottom,var(--shu),transparent);animation:s5 2.2s ease-in-out infinite;}
+@keyframes s5{0%,100%{opacity:.3}50%{opacity:1}}
+
+.announce{background:var(--surface);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);padding:.85rem 4rem;display:flex;align-items:center;gap:1.2rem;}
+.ann-badge5{background:var(--dark-red);color:var(--shu2);font-size:.62rem;padding:.18rem .6rem;letter-spacing:.1em;}
+.announce p{font-size:.76rem;color:var(--muted);letter-spacing:.06em;}
+
+section{padding:8rem 6rem;}
+.sec-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.78rem;letter-spacing:.5em;color:var(--gold);text-transform:uppercase;margin-bottom:.6rem;}
+.sec-title{font-size:2rem;letter-spacing:.35em;font-weight:300;color:var(--sakura);margin-bottom:1rem;}
+.sec-rule{width:40px;height:1px;background:var(--shu);margin-bottom:2.5rem;}
+
+.concept5{background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center;}
+.art5{position:relative;height:520px;}
+.art5-frame{position:absolute;inset:0;border:1px solid var(--border2);overflow:hidden;background:radial-gradient(ellipse at 40% 45%,rgba(192,120,104,.08),transparent),var(--surface);}
+.art5-kanji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9rem;color:rgba(192,120,104,.07);writing-mode:vertical-rl;font-weight:200;}
+.art5-blossom{position:absolute;bottom:1.5rem;right:1.5rem;font-size:3rem;opacity:.15;}
+/* cherry blossom border accent */
+.art5-frame::after{content:'';position:absolute;inset:10px;border:1px solid rgba(192,120,104,.1);}
+.concept-body5 p{color:var(--muted);line-height:2.4;font-size:.88rem;margin-bottom:1.3rem;}
+.pull5{margin-top:2.5rem;padding:1.4rem 1.8rem;background:rgba(192,120,104,.06);border-left:2px solid var(--shu);}
+.pull5 p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:rgba(232,200,192,.7);line-height:2;}
+
+/* SCENE banners — unique to Plan 5 */
+.scenes{background:var(--surface);padding:5rem 6rem;}
+.scenes-title{margin-bottom:3rem;}
+.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);}
+.scene-card{background:var(--card);padding:2.5rem 2rem;text-align:center;position:relative;overflow:hidden;transition:all .4s;}
+.scene-card:hover{background:#2e2228;transform:translateY(-3px);}
+.scene-icon{font-size:2.5rem;margin-bottom:1rem;display:block;opacity:.8;}
+.scene-name{font-size:.9rem;letter-spacing:.3em;color:var(--sakura);margin-bottom:.5rem;}
+.scene-desc{font-size:.74rem;color:var(--muted);line-height:2;}
+.scene-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--shu),transparent);transform:scaleX(0);transition:transform .4s;}
+.scene-card:hover::before{transform:scaleX(1);}
+
+.courses5{background:var(--bg);}
+.cg5{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3.5rem;}
+.cc5{background:var(--card);padding:3rem 2.2rem;position:relative;overflow:hidden;transition:all .4s;}
+.cc5::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(192,120,104,.03),transparent);pointer-events:none;}
+.cc5:hover{background:#2e2228;}
+.cs5{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.72rem;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;margin-bottom:.6rem;}
+.cn5{font-size:1.25rem;letter-spacing:.3em;margin-bottom:.4rem;color:var(--sakura);}
+.cpr5{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--shu2);margin-bottom:1.4rem;}
+.cpr5 small{font-family:'Noto Serif JP',serif;font-size:.68rem;color:var(--muted);}
+.cr5{width:24px;height:1px;background:var(--border2);margin-bottom:1.4rem;}
+.ci5{display:flex;flex-direction:column;gap:.45rem;}
+.ci5 div{font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:.6rem;}
+.ci5 div::before{content:'🌸';font-size:.55rem;flex-shrink:0;}
+
+.space5{background:var(--surface);display:grid;grid-template-columns:1fr 1fr;gap:6rem;}
+.rooms5{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 180px;gap:1px;background:var(--border);}
+.room5{background:var(--card);position:relative;display:flex;align-items:flex-end;padding:1.4rem;overflow:hidden;transition:background .3s;}
+.room5.w{grid-column:1/3;height:240px;}
+.room5:hover{background:#2e2228;}
+.ri5{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:.06;}
+.rl5{position:relative;z-index:1;border-top:1px solid rgba(192,120,104,.2);padding-top:.6rem;width:100%;}
+.rn5{font-size:.82rem;letter-spacing:.2em;color:var(--text);margin-bottom:.2rem;}
+.rc5{font-family:'Cormorant Garamond',serif;font-size:.72rem;color:var(--shu2);letter-spacing:.15em;}
+.sp5-desc p{color:var(--muted);line-height:2.4;font-size:.88rem;margin-bottom:1.2rem;}
+.sp5-feats{margin-top:2rem;display:flex;flex-direction:column;gap:.5rem;}
+.sf5{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:.7rem;letter-spacing:.08em;padding:.5rem 0;border-bottom:1px solid var(--border);}
+.sf5::before{content:'🌸';font-size:.6rem;flex-shrink:0;}
+
+.info5{background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:6rem;}
+.it5{width:100%;border-collapse:collapse;}
+.it5 tr{border-bottom:1px solid var(--border);}
+.it5 td{padding:1.1rem 0;font-size:.82rem;vertical-align:top;}
+.it5 td:first-child{color:var(--shu2);font-size:.7rem;letter-spacing:.2em;width:7rem;}
+.it5 td:last-child{color:var(--muted);line-height:1.9;}
+.map5{background:var(--card);border:1px solid var(--border2);min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;}
+.map5::before{content:'🌸';font-size:2.5rem;opacity:.2;}
+.map5 p{font-size:.72rem;color:var(--muted);letter-spacing:.2em;}
+
+.res5{background:var(--surface);text-align:center;}
+.rg5{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin:4rem 0;}
+.rc5c{background:var(--card);padding:3rem 2rem;transition:all .3s;border-bottom:2px solid transparent;}
+.rc5c:hover{background:#2e2228;border-bottom-color:var(--shu);}
+.ri5i{font-size:1.8rem;margin-bottom:1rem;display:block;opacity:.6;}
+.rm5{font-size:.72rem;letter-spacing:.3em;color:var(--muted);margin-bottom:.4rem;}
+.rco5{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--shu2);margin-bottom:.7rem;}
+.rn5n{font-size:.72rem;color:var(--faint);line-height:1.9;}
+
+footer{background:#0e0a0c;border-top:1px solid var(--border2);padding:4rem 6rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4rem;}
+.fl5{font-size:.95rem;letter-spacing:.4em;color:var(--shu2);margin-bottom:.8rem;}
+.fp5{font-size:.72rem;color:var(--faint);line-height:2;}
+.fnh5{font-size:.62rem;letter-spacing:.4em;color:var(--shu2);margin-bottom:1rem;text-transform:uppercase;}
+.fnl5{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.fnl5 a{color:var(--faint);text-decoration:none;font-size:.72rem;transition:color .3s;}
+.fnl5 a:hover{color:var(--muted);}
+.fc5{background:#08060a;border-top:1px solid #161214;padding:1.2rem 6rem;display:flex;justify-content:space-between;}
+.fc5 p{font-size:.65rem;color:#241820;letter-spacing:.1em;}
+
+.plan-badge{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--card);border:1px solid var(--shu);padding:.5rem 1rem;font-size:.62rem;color:var(--shu2);letter-spacing:.15em;z-index:200;pointer-events:none;}
+.fi{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s;}
+.fi.on{opacity:1;transform:none;}
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem;}
+  .nav-links,.nav-btn{display:none;}
+  section{padding:5rem 1.5rem;}
+  .scenes{padding:4rem 1.5rem;}
+  .concept5,.space5,.info5{grid-template-columns:1fr;gap:3rem;}
+  .cg5,.rg5,.scene-grid{grid-template-columns:1fr;}
+  .hero-ja{font-size:3rem;}
+  footer{grid-template-columns:1fr;gap:2rem;padding:3rem 1.5rem;}
+  .fc5{padding:1.2rem 1.5rem;flex-direction:column;gap:.3rem;}
+}
+</style>
+</head>
+<body>
+<div class="plan-badge">Plan 05 — 灰桜 × 朱</div>
+
+<!-- Sakura petals -->
+<div class="petals" id="petals"></div>
+
+<nav>
+  <div class="nav-logo">和食　花結び</div>
+  <ul class="nav-links">
+    <li><a href="#concept">想い</a></li>
+    <li><a href="#scenes">ご利用シーン</a></li>
+    <li><a href="#courses">お品書き</a></li>
+    <li><a href="#space">お席</a></li>
+    <li><a href="#reserve">ご予約</a></li>
+  </ul>
+  <button class="nav-btn">ご予約</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-label">Hanayui — Japanese Cuisine</p>
+  <h1 class="hero-ja">花　結　び</h1>
+  <p class="hero-sub">大切な人と、特別な一日を。</p>
+  <div class="hero-rule"></div>
+  <p class="hero-tagline">For someone special, a memory that blooms.</p>
+  <div class="hero-ctas">
+    <a href="#scenes" class="cta5">ご利用シーンを見る</a>
+    <a href="#reserve" class="cta5g">ご予約はこちら</a>
+  </div>
+  <div class="hero-scroll"><span>SCROLL</span><div class="sc5"></div></div>
+</div>
+
+<div class="announce">
+  <span class="ann-badge5">お知らせ</span>
+  <p>母の日・父の日の特別コース予約受付中。メッセージプレートや花束のご手配も承ります。</p>
+</div>
+
+<section class="concept5" id="concept">
+  <div class="art5 fi">
+    <div class="art5-frame">
+      <div class="art5-kanji">花結び</div>
+      <div class="art5-blossom">🌸</div>
+    </div>
+  </div>
+  <div class="fi">
+    <p class="sec-label">Our Story</p>
+    <h2 class="sec-title">想い</h2>
+    <div class="sec-rule"></div>
+    <div class="concept-body5">
+      <p>誕生日、記念日、大切な方へのご挨拶。人生の節目には、心に残る食の時間があってほしいと思っています。</p>
+      <p>旬の食材を丁寧に仕立てた料理と、静かな和の空間が、その日の思い出をより深いものにします。昔からお越しいただいている常連の皆さまにも、初めての方にも、同じ心でお迎えいたします。</p>
+      <div class="pull5">
+        <p>「また来ます」という言葉が、私たちの一番の喜びです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENES セクション（Plan5 独自） -->
+<div class="scenes fi" id="scenes">
+  <div class="scenes-title">
+    <p class="sec-label">Occasions</p>
+    <h2 class="sec-title">ご利用シーン</h2>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="scene-grid">
+    <div class="scene-card">
+      <span class="scene-icon">🎂</span>
+      <p class="scene-name">誕生日・記念日</p>
+      <p class="scene-desc">デザートプレートや<br>メッセージカードもご用意。<br>サプライズ演出も承ります。</p>
+    </div>
+    <div class="scene-card">
+      <span class="scene-icon">👵</span>
+      <p class="scene-name">還暦・長寿のお祝い</p>
+      <p class="scene-desc">赤いちゃんちゃんこは<br>ご持参も大歓迎。<br>家族での特別な宴を。</p>
+    </div>
+    <div class="scene-card">
+      <span class="scene-icon">💼</span>
+      <p class="scene-name">接待・会食</p>
+      <p class="scene-desc">完全個室でご用意。<br>大切な場を静かに<br>お守りします。</p>
+    </div>
+    <div class="scene-card">
+      <span class="scene-icon">🌸</span>
+      <p class="scene-name">女性グループ</p>
+      <p class="scene-desc">ランチでも夜でも。<br>気の合う仲間と<br>ゆっくり和の時間を。</p>
+    </div>
+    <div class="scene-card">
+      <span class="scene-icon">⛩</span>
+      <p class="scene-name">法事・節目</p>
+      <p class="scene-desc">お席・お料理・仕出しまで<br>ご要望に合わせて<br>ご用意いたします。</p>
+    </div>
+    <div class="scene-card">
+      <span class="scene-icon">💐</span>
+      <p class="scene-name">プロポーズ・結納</p>
+      <p class="scene-desc">大切な瞬間のための<br>個室をご用意。<br>特別な演出もご相談ください。</p>
+    </div>
+  </div>
+</div>
+
+<section class="courses5" id="courses">
+  <div class="fi">
+    <p class="sec-label">Kaiseki Course</p>
+    <h2 class="sec-title">お品書き</h2>
+    <div class="sec-rule"></div>
+    <p style="color:var(--muted);font-size:.84rem;line-height:2.2;max-width:540px;">旬の食材を使った会席コース。記念日演出はご予約時にご相談ください。</p>
+  </div>
+  <div class="cg5 fi">
+    <div class="cc5">
+      <p class="cs5">Hana / 花</p>
+      <h3 class="cn5">花会席</h3>
+      <p class="cpr5">¥5,500<small>（税込）</small></p>
+      <div class="cr5"></div>
+      <div class="ci5"><div>前菜三種</div><div>椀物</div><div>お造り</div><div>焼き物・煮物</div><div>ご飯・甘味</div></div>
+    </div>
+    <div class="cc5">
+      <p class="cs5">Tsuki / 月</p>
+      <h3 class="cn5">月会席</h3>
+      <p class="cpr5">¥8,800<small>（税込）</small></p>
+      <div class="cr5"></div>
+      <div class="ci5"><div>先付・前菜五種</div><div>お椀</div><div>お造り二種</div><div>焼き物・揚げ物</div><div>煮物・酢の物</div><div>ご飯・甘味</div></div>
+    </div>
+    <div class="cc5">
+      <p class="cs5">Yama / 山</p>
+      <h3 class="cn5">山会席</h3>
+      <p class="cpr5">¥13,200<small>（税込）</small></p>
+      <div class="cr5"></div>
+      <div class="ci5"><div>八寸・前菜七種</div><div>椀物・お造り三種</div><div>焼き物・炊き合わせ</div><div>揚げ物・酢の物</div><div>〆・甘味二種</div></div>
+    </div>
+  </div>
+  <p class="fi" style="margin-top:2rem;color:var(--faint);font-size:.74rem;letter-spacing:.1em;line-height:2;">
+    ※記念日プレート・花束・ケーキのご手配も承ります（要事前予約）
+  </p>
+</section>
+
+<section class="space5" id="space">
+  <div class="fi">
+    <p class="sec-label">Atmosphere</p>
+    <h2 class="sec-title">お席・空間</h2>
+    <div class="sec-rule"></div>
+    <div class="sp5-desc">
+      <p>落ち着いた照明と、花を生けたお座敷。記念日にふさわしい、静かで温かな空間をご用意しています。</p>
+    </div>
+    <div class="sp5-feats">
+      <div class="sf5">個室「桜の間」（2〜6名 / 記念日・接待）</div>
+      <div class="sf5">個室「梅の間」（2〜4名 / 会食・家族膳）</div>
+      <div class="sf5">大広間（〜30名 / 宴会・法事）</div>
+      <div class="sf5">テーブル席（〜12名 / お気軽に）</div>
+    </div>
+  </div>
+  <div class="rooms5 fi">
+    <div class="room5 w">
+      <div class="ri5">🌸</div>
+      <div class="rl5"><div class="rn5">個室「桜の間」</div><div class="rc5">2〜6名 / 記念日・接待・プロポーズ</div></div>
+    </div>
+    <div class="room5">
+      <div class="ri5">🌺</div>
+      <div class="rl5"><div class="rn5">個室「梅の間」</div><div class="rc5">2〜4名 / 会食・家族膳</div></div>
+    </div>
+    <div class="room5">
+      <div class="ri5">🎎</div>
+      <div class="rl5"><div class="rn5">大広間</div><div class="rc5">〜30名 / 宴会・法事</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="info5" id="info">
+  <div class="fi">
+    <p class="sec-label">Access</p>
+    <h2 class="sec-title">ご案内</h2>
+    <div class="sec-rule"></div>
+    <table class="it5">
+      <tr><td>所在地</td><td>〒000-0000<br>○○県○○市山野町2-34</td></tr>
+      <tr><td>電話</td><td>0123-45-6789</td></tr>
+      <tr><td>昼の部</td><td>11:30〜14:00</td></tr>
+      <tr><td>夜の部</td><td>17:30〜21:00</td></tr>
+      <tr><td>定休日</td><td>火曜日</td></tr>
+      <tr><td>駐車場</td><td>無料 / 20台</td></tr>
+    </table>
+  </div>
+  <div class="fi">
+    <div class="map5" style="height:100%;min-height:340px;"><p>Googleマップをここに埋め込み</p></div>
+  </div>
+</section>
+
+<section class="res5" id="reserve">
+  <div class="fi">
+    <p class="sec-label">Reservation</p>
+    <h2 class="sec-title">ご予約・お問い合わせ</h2>
+    <div class="sec-rule" style="margin:0 auto;"></div>
+    <p style="color:var(--muted);font-size:.82rem;letter-spacing:.1em;">記念日演出はご予約時にお気軽にご相談ください</p>
+  </div>
+  <div class="rg5 fi">
+    <div class="rc5c"><span class="ri5i">📞</span><p class="rm5">お電話</p><p class="rco5">0123-45-6789</p><p class="rn5n">10:00〜20:00（火曜除く）<br>記念日のご相談もどうぞ</p></div>
+    <div class="rc5c"><span class="ri5i">🌐</span><p class="rm5">WEBフォーム</p><p class="rco5">24時間受付</p><p class="rn5n">演出のご要望もご記入ください</p></div>
+    <div class="rc5c"><span class="ri5i">💬</span><p class="rm5">LINE公式</p><p class="rco5">@hanayui</p><p class="rn5n">季節のお花・クーポン情報配信中<br>記念日サプライズ相談も◎</p></div>
+  </div>
+</section>
+
+<footer>
+  <div><p class="fl5">和食　花結び</p><p class="fp5">〒000-0000<br>○○県○○市山野町2-34<br>TEL: 0123-45-6789</p></div>
+  <div><p class="fnh5">Menu</p><ul class="fnl5"><li><a href="#concept">想い</a></li><li><a href="#scenes">ご利用シーン</a></li><li><a href="#courses">お品書き</a></li><li><a href="#space">お席</a></li><li><a href="#reserve">ご予約</a></li></ul></div>
+  <div><p class="fnh5">SNS</p><ul class="fnl5"><li><a href="#">Instagram</a></li><li><a href="#">LINE公式</a></li><li><a href="#">プライバシーポリシー</a></li></ul></div>
+</footer>
+<div class="fc5"><p>© 2025 和食 花結び All Rights Reserved.</p><p>Design Concept: Plan 05 — 灰桜 × 朱</p></div>
+
+<script>
+// Fade in
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fi').forEach(el=>io.observe(el));
+
+// Sakura petals
+const p=document.getElementById('petals');
+const blossoms=['🌸','🌺','🌷'];
+for(let i=0;i<12;i++){
+  const d=document.createElement('div');
+  d.className='petal';
+  d.textContent=blossoms[Math.floor(Math.random()*blossoms.length)];
+  d.style.left=Math.random()*100+'vw';
+  d.style.animationDuration=(8+Math.random()*12)+'s';
+  d.style.animationDelay=(-Math.random()*15)+'s';
+  d.style.fontSize=(0.6+Math.random()*0.8)+'rem';
+  d.style.opacity=(0.05+Math.random()*0.1);
+  p.appendChild(d);
+}
+</script>
+</body>
+</html>
