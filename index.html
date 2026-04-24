@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>和食店ホームページ デザイン提案 — INDEX</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=Cormorant+Garamond:ital,wght@1,300&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0a0a0a;
+  color: #e0d8cc;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 300;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 3rem 4rem 2rem;
+  border-bottom: 1px solid #1e1e1e;
+}
+header h1 {
+  font-size: 1rem;
+  letter-spacing: 0.4em;
+  color: #c8b050;
+  font-weight: 300;
+  margin-bottom: 0.4rem;
+}
+header p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: #555;
+  letter-spacing: 0.2em;
+}
+
+main {
+  padding: 3rem 4rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* セクション見出し */
+.section-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.5em;
+  color: #444;
+  text-transform: uppercase;
+  padding: 1.5rem 0 0.6rem;
+  border-top: 1px solid #181818;
+  margin-top: 0.8rem;
+}
+.section-label:first-child { border-top: none; margin-top: 0; }
+
+/* リンク行 */
+.link-row {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.1rem 1.2rem;
+  background: #111;
+  border: 1px solid #1a1a1a;
+  text-decoration: none;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.link-row::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent, #c8b050);
+  transform: scaleY(0);
+  transition: transform 0.25s;
+}
+.link-row:hover { background: #161616; border-color: #2a2a2a; }
+.link-row:hover::before { transform: scaleY(1); }
+
+.link-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.75rem;
+  color: #333;
+  text-align: right;
+}
+.link-info {}
+.link-title {
+  font-size: 0.88rem;
+  letter-spacing: 0.15em;
+  color: #ccc;
+  margin-bottom: 0.2rem;
+  transition: color 0.25s;
+}
+.link-row:hover .link-title { color: #e8e0d0; }
+.link-sub {
+  font-size: 0.68rem;
+  color: #3a3a3a;
+  letter-spacing: 0.1em;
+}
+.link-arrow {
+  font-size: 0.7rem;
+  color: #2a2a2a;
+  transition: color 0.25s, transform 0.25s;
+  letter-spacing: 0.05em;
+}
+.link-row:hover .link-arrow {
+  color: var(--accent, #c8b050);
+  transform: translateX(4px);
+}
+
+/* カラーバッジ */
+.color-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+
+footer {
+  padding: 1.5rem 4rem;
+  border-top: 1px solid #141414;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+footer p { font-size: 0.65rem; color: #2a2a2a; letter-spacing: 0.1em; }
+
+@media (max-width: 600px) {
+  header, main, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .link-row { grid-template-columns: 1.5rem 1fr auto; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>和食店ホームページ　デザイン提案</h1>
+  <p>Japanese Restaurant Website Design Proposals — File Index</p>
+</header>
+
+<main>
+
+  <!-- 比較・概要 -->
+  <p class="section-label">Overview</p>
+
+  <a class="link-row" href="design-proposals.html" style="--accent: #c8b050;">
+    <span class="link-num">00</span>
+    <div class="link-info">
+      <div class="link-title">デザイン提案 5案 比較一覧</div>
+      <div class="link-sub">design-proposals.html — カラー・コンセプト・ターゲット比較表</div>
+    </div>
+    <span class="link-arrow">OPEN →</span>
+  </a>
+
+  <a class="link-row" href="restaurant-demo.html" style="--accent: #888;">
+    <span class="link-num">Ex</span>
+    <div class="link-info">
+      <div class="link-title">初期デモサイト（グレー系）</div>
+      <div class="link-sub">restaurant-demo.html — 料亭 山乃音 / 漆黒グレー × 金</div>
+    </div>
+    <span class="link-arrow">OPEN →</span>
+  </a>
+
+  <!-- 5案デモ -->
+  <p class="section-label">Design Plans — Full Demo</p>
+
+  <a class="link-row" href="plan1-urushi-gold.html" style="--accent: #c8b050;">
+    <span class="link-num">01</span>
+    <div class="link-info">
+      <div class="link-title">
+        <span class="color-dot" style="background:#0a0a0a; border: 1px solid #444;"></span>
+        <span class="color-dot" style="background:#c8b050;"></span>
+        Plan 01 — 漆黒 × 金
+      </div>
+      <div class="link-sub">plan1-urushi-gold.html — 料亭 黒椿 / 格調・接待・老舗</div>
+    </div>
+    <span class="link-arrow">OPEN →</span>
+  </a>
+
+  <a class="link-row" href="plan2-hakuji-sumi.html" style="--accent: #8b6540;">
+    <span class="link-num">02</span>
+    <div class="link-info">
+      <div class="link-title">
+        <span class="color-dot" style="background:#f0ebe0; border: 1px solid #aaa;"></span>
+        <span class="color-dot" style="background:#3a2810;"></span>
+        Plan 02 — 白磁 × 墨
+      </div>
+      <div class="link-sub">plan2-hakuji-sumi.html — 日本料理 つたや / 温もり・常連・地域密着</div>
+    </div>
+    <span class="link-arrow">OPEN →</span>
+  </a>
+
+  <a class="link-row" href="plan3-ai-shiraname.html" style="--accent: #5a90b8;">
+    <span class="link-num">03</span>
+    <div class="link-info">
+      <div class="link-title">
+        <span class="color-dot" style="background:#1a2a3a;"></span>
+        <span class="color-dot" style="background:#5a90b8;"></span>
+        Plan 03 — 藍 × 白波
+      </div>
+      <div class="link-sub">plan3-ai-shiraname.html — 日本料理 清流 / 清涼・自然・観光客</div>
+    </div>
+    <span class="link-arrow">OPEN →</span>
+  </a>
+
+  <a class="link-row" href="plan4-wood-green.html" style="--accent: #6a9858;">
+    <span class="link-num">04</span>
+    <div class="link-info">
+      <div class="link-title">
+        <span class="color-dot" style="background:#2d2418;"></span>
+        <span class="color-dot" style="background:#6a9858;"></span>
+        Plan 04 — 木肌 × 萌木
+      </div>
+      <div class="link-sub">plan4-wood-green.html — 里山料理 木の実 / 地産地消・自然・里山</div>
+    </div>
+    <span class="link-arrow">OPEN →</span>
+  </a>
+
+  <a class="link-row" href="plan5-haizakura-shu.html" style="--accent: #c07868;">
+    <span class="link-num">05</span>
+    <div class="link-info">
+      <div class="link-title">
+        <span class="color-dot" style="background:#1e1a1c;"></span>
+        <span class="color-dot" style="background:#c07868;"></span>
+        Plan 05 — 灰桜 × 朱
+      </div>
+      <div class="link-sub">plan5-haizakura-shu.html — 和食 花結び / 記念日・女性・祝い</div>
+    </div>
+    <span class="link-arrow">OPEN →</span>
+  </a>
+
+</main>
+
+<footer>
+  <p>© 2025 和食店ホームページ デザイン提案</p>
+  <p>計 7 ファイル</p>
+</footer>
+
+</body>
+</html>
